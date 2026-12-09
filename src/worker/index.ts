@@ -163,6 +163,7 @@ app.get("/api/market/candles", async (c) => {
       interval,
       outputsize: "100",
       format: "JSON",
+      timezone: "UTC",
     });
     c.header("Cache-Control", "public, max-age=60");
     return c.json({
