@@ -1,11 +1,15 @@
 // GOLDMIND AI production deployment refresh
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 
 type Bindings = {
   TWELVE_DATA_API_KEY: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
+
+// Public, read-only market-data API. No cookies or credentials are exposed.
+app.use("/api/*", cors({ origin: "*" }));
 
 const ALLOWED_SYMBOLS = new Set([
   "EUR/USD",
