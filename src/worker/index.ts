@@ -16,6 +16,7 @@ const ALLOWED_SYMBOLS = new Set([
   "USD/CAD",
   "USD/CHF",
   "NZD/USD",
+  "XAU/USD",
 ]);
 
 const ALLOWED_INTERVALS = new Set([
@@ -98,7 +99,7 @@ app.get("/api/", (c) =>
   }),
 );
 
-// Latest available quote for an allowed forex pair
+// Latest available quote for an allowed forex pair or precious metal
 app.get("/api/market/quote", async (c) => {
   const symbol = (c.req.query("symbol") ?? "").toUpperCase();
 
@@ -133,7 +134,7 @@ app.get("/api/market/quote", async (c) => {
   }
 });
 
-// Historical OHLC candles for an allowed forex pair and interval
+// Historical OHLC candles for an allowed market symbol and interval
 app.get("/api/market/candles", async (c) => {
   const symbol = (c.req.query("symbol") ?? "").toUpperCase();
   const interval = (c.req.query("interval") ?? "5min").toLowerCase();
