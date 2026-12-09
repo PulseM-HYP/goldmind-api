@@ -166,7 +166,7 @@ app.get("/api/market/candles", async (c) => {
     const data = await twelveDataRequest(apiKey, "time_series", {
       symbol,
       interval,
-      outputsize: "100",
+      outputsize: "1000",
       format: "JSON",
       timezone: "UTC",
     });
