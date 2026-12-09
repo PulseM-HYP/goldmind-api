@@ -75,6 +75,7 @@ app.get("/api/health", (c) =>
     success: true,
     service: "GOLDMIND AI",
     status: "healthy",
+    marketDataKeyConfigured: Boolean(c.env.TWELVE_DATA_API_KEY?.trim()),
     message: "Backend connection successful.",
     timestamp: new Date().toISOString(),
   }),
